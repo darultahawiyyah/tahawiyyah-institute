@@ -24,7 +24,6 @@ export default function Styleguide() {
           {/* Buttons */}
           <section>
             <SectionHeader
-              eyebrow="Interactive"
               title="Buttons"
               description="Three variants with three sizes each. Includes focus states and disabled states."
             />
@@ -63,7 +62,6 @@ export default function Styleguide() {
           {/* Cards */}
           <section>
             <SectionHeader
-              eyebrow="Layout"
               title="Cards"
               description="Composable card components with header, title, description, and content sections."
             />
@@ -103,7 +101,6 @@ export default function Styleguide() {
           {/* Badges */}
           <section>
             <SectionHeader
-              eyebrow="Labels"
               title="Badges"
               description="Pill-shaped labels for tags, status, and categories."
             />
@@ -121,7 +118,6 @@ export default function Styleguide() {
           {/* Container */}
           <section>
             <SectionHeader
-              eyebrow="Layout"
               title="Container"
               description="Centered container with responsive padding. This entire page uses the Container component."
             />
@@ -143,13 +139,11 @@ export default function Styleguide() {
           {/* Section Header */}
           <section>
             <SectionHeader
-              eyebrow="Typography"
               title="Section Header"
               description="This section itself uses the SectionHeader component. It includes optional eyebrow text, title, and description."
             />
             <div className="mt-8 space-y-6">
               <SectionHeader
-                eyebrow="Optional Eyebrow"
                 title="Section Title"
                 description="Optional description text that provides context for the section. It uses max-width-prose for optimal reading width."
               />
@@ -158,7 +152,6 @@ export default function Styleguide() {
                 description="Sections can also be created without an eyebrow text if not needed."
               />
               <SectionHeader
-                eyebrow="Minimal"
                 title="Title Only"
               />
             </div>
@@ -169,7 +162,6 @@ export default function Styleguide() {
           {/* Divider */}
           <section>
             <SectionHeader
-              eyebrow="Layout"
               title="Divider"
               description="Subtle horizontal divider using the border token."
             />
@@ -193,7 +185,6 @@ export default function Styleguide() {
           {/* Accordion */}
           <section>
             <SectionHeader
-              eyebrow="Interactive"
               title="Accordion"
               description="Animated accordion component with smooth height transitions and full keyboard accessibility."
             />
@@ -228,7 +219,6 @@ export default function Styleguide() {
           {/* Combined Example */}
           <section>
             <SectionHeader
-              eyebrow="Example"
               title="Component Combination"
               description="Real-world example showing multiple components working together."
             />

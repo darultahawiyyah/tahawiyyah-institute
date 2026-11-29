@@ -16,7 +16,7 @@ const quickLinks = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-[rgba(18,51,56,0.92)] backdrop-blur-md" role="contentinfo">
+    <footer className="on-dark border-t-2 border-accent bg-surface" role="contentinfo">
       <Container>
         <div className="py-12 md:py-16">
           {/* Main Footer Content */}
@@ -40,20 +40,18 @@ export function Footer() {
                   href="/"
                   className="flex items-baseline gap-1 transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
                 >
-                  <span className="font-display text-xl font-semibold text-text">Ṭaḥāwiyyah</span>
-                  <span className="font-display text-xl font-semibold text-gold">Institute</span>
+                  <span className="font-display text-lg font-medium">Ṭaḥāwiyyah Institute</span>
                 </Link>
               </div>
               <p className="max-w-prose text-sm leading-relaxed text-muted text-center md:text-left">
-                Empowering students with comprehensive education and training
-                programs.
+                A two-year program in the classical Islamic sciences
               </p>
             </div>
 
             {/* Column 2: Quick Links */}
             <div className="space-y-4">
-              <h3 className="text-sm font-semibold uppercase tracking-wide text-text">
-                Quick Links
+              <h3 className="text-sm font-medium text-text">
+                Quick links
               </h3>
               <nav aria-label="Footer navigation">
                 <ul className="flex flex-col gap-3">
@@ -76,7 +74,7 @@ export function Footer() {
 
             {/* Column 3: Contact */}
             <div className="space-y-4">
-              <h3 className="text-sm font-semibold uppercase tracking-wide text-text">
+              <h3 className="text-sm font-medium text-text">
                 Contact
               </h3>
               <div className="flex flex-col gap-3">

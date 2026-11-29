@@ -1,87 +1,98 @@
 @import "tailwindcss";
 
-:root {
-  /* Design System Colors — Modern Scholarly (emerald & gold) */
-  --bg: #0F2A2E;
-  --surface: #123338;
-  --surface2: #163A3F;
-  --text: #F5F1E6;
-  --muted: #9FB0AC;
-  --brand: #2E6560;
-  --brand2: #1D4A47;
-  --gold: #C9A961;
-  --gold2: #B8944A;
-  --border: rgba(201, 169, 97, 0.20);
+:root,
+.on-light {
+  /* Bound classical text: cream paper, deep green, gold lettering */
+  --bg: #f7f4ee;
+  --surface: #fdfbf7;
+  --surface2: #efe9df;
+  --text: #1f1b16;
+  --secondary: #4a433a;
+  --muted: #6b6256;
+  --brand: #2e6560;
+  --brand2: #1d4a47;
+  --gold: #7d6020;
+  --gold2: #5f4817;
+  --border: rgba(31, 27, 22, 0.12);
+  --success: #146c43;
+  --danger: #b42318;
+  --primary: #14453d;
+  --primary-hover: #0f352f;
+  --on-primary: #f7f4ee;
+  /* bright gold, for rules and edges only, never text on cream */
+  --accent: #c9a961;
 }
 
-@theme {
+/* inline: font variables resolve where the class is used, not on :root */
+@theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface2: var(--surface2);
   --color-text: var(--text);
+  --color-secondary: var(--secondary);
   --color-muted: var(--muted);
   --color-brand: var(--brand);
   --color-brand2: var(--brand2);
   --color-gold: var(--gold);
   --color-gold2: var(--gold2);
   --color-border: var(--border);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
 
-  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.25);
-  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.20), 0 1px 4px rgba(0, 0, 0, 0.15);
-
-  /* Display font — Lora for headings */
+  --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-display: var(--font-lora), Georgia, "Times New Roman", serif;
+  --font-arabic: var(--font-naskh), "Traditional Arabic", serif;
+}
+
+/* deep green areas: header, page titles, home bands, footer */
+.on-dark {
+  --bg: #123b34;
+  --surface: #0f322c;
+  --surface2: #1b4a41;
+  --text: #f7f2e4;
+  --secondary: #d3ddd6;
+  --muted: #a9c0b7;
+  --gold: #e0c47c;
+  --gold2: #ebd49a;
+  --border: rgba(247, 242, 228, 0.16);
+  --primary: #d9bb6e;
+  --primary-hover: #e6cc88;
+  --on-primary: #14261f;
+  color: var(--text);
+}
+
+.on-light {
+  color: var(--text);
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
 }
 
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-inter), system-ui, sans-serif;
-  position: relative;
+  font-family: var(--font-sans);
   min-height: 100vh;
 }
 
-/* Gold radial glow — top left */
-body::before {
-  content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 60%;
-  height: 60%;
-  background: radial-gradient(
-    ellipse at top left,
-    rgba(201, 169, 97, 0.10) 0%,
-    rgba(201, 169, 97, 0.03) 50%,
-    transparent 70%
-  );
-  pointer-events: none;
-  z-index: 0;
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
 }
 
-/* Gold radial glow — bottom right */
-body::after {
-  content: "";
-  position: fixed;
-  bottom: 0;
-  right: 0;
-  width: 50%;
-  height: 50%;
-  background: radial-gradient(
-    ellipse at bottom right,
-    rgba(201, 169, 97, 0.07) 0%,
-    transparent 70%
-  );
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* Content above background */
-body > * {
-  position: relative;
-  z-index: 2;
-}
-
-html {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
 }

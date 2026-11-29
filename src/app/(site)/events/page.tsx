@@ -1,225 +1,150 @@
-"use client";
-
-import * as React from "react";
-import { motion } from "framer-motion";
-import { Calendar, MapPin, Video } from "lucide-react";
+import type { Metadata } from "next";
+import Image from "next/image";
 import { Container } from "@/components/ui/Container";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 
-const fadeUpVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0 },
-};
+export const metadata: Metadata = { title: "Events" };
+
+// re-check once an hour so events move to "Past events" without a redeploy
+export const revalidate = 3600;
+
+interface EventItem {
+  title: string;
+  /** last day of the event, YYYY-MM-DD. It moves to past events after this day */
+  endDate: string;
+  /** date as shown to visitors */
+  when: string;
+  location?: string;
+  description?: string;
+  zoomUrl?: string;
+  flyer?: { src: string; width: number; height: number; alt: string };
+}
 
 // ─── ADD FUTURE EVENTS HERE ───────────────────────────────────────────────────
-const events: {
-  title: string;
-  date: string;
-  time: string;
-  location: string;
-  description: string;
-  zoomUrl?: string;
-}[] = [
+const events: EventItem[] = [
   {
-    title: "His Blessed Footsteps — A Rabī' al-Awwal Sīrah Series",
-    date: "August 20, 2026",
-    time: "8:00 PM ET (After Maghrib)",
-    location: "Zoom (Online)",
-    description: "A 4-week Seerah program by Mawlānā Ibraheim on the life, character, and mission of Prophet Muhammad ﷺ. Held every Thursday after Maghrib on Zoom. Sessions: August 20, 27, September 3, and September 10.",
+    title: "His Blessed Footsteps — A Rabīʿ al-Awwal Sīrah series",
+    endDate: "2026-09-10",
+    when: "Thursdays, August 20 to September 10, 2026 · After Maghrib",
+    location: "Zoom (online)",
+    description:
+      "A 4-week Seerah program by Mawlānā Ibraheim on the life, character, and mission of Prophet Muhammad ﷺ.",
     zoomUrl: "https://us06web.zoom.us/j/82146015727",
+    flyer: {
+      src: "/his-blessed-footsteps-flyer.png",
+      width: 1414,
+      height: 2000,
+      alt: "Flyer for His Blessed Footsteps, a Rabi al-Awwal Sirah series",
+    },
   },
-  // Example (remove when real events are added):
-  // {
-  //   title: "Open House & Info Session",
-  //   date: "April 27, 2026",
-  //   time: "7:00 PM – 9:00 PM",
-  //   location: "Masjid Ḥanafiyyah",
-  //   description: "Meet the faculty and learn about the Ṭaḥāwiyyah Institute program.",
-  // },
+  {
+    title: "A detailed dive into black magic (siḥr)",
+    endDate: "2026-10-25",
+    when: "Sunday, October 25, 2026 · After Maghrib",
+    location: "Elmhurst Islamic Center",
+    flyer: {
+      src: "/Black Magic Program.png",
+      width: 1280,
+      height: 1600,
+      alt: "Flyer for A Detailed Dive Into Black Magic with Maulana Arqam",
+    },
+  },
+  {
+    title: "Islamic studies program orientation",
+    endDate: "2026-04-10",
+    when: "Friday, April 10, 2026 · After Maghrib",
+    location: "Madani Masjid",
+    flyer: {
+      src: "/PHOTO-2026-04-05-13-32-20.jpg",
+      width: 1066,
+      height: 1600,
+      alt: "Flyer for the Islamic studies program orientation",
+    },
+  },
 ];
 // ─────────────────────────────────────────────────────────────────────────────
 
-export default function EventsPage() {
+function EventRow({ event, isPast }: { event: EventItem; isPast: boolean }) {
   return (
-    <div className="min-h-screen bg-bg pb-20 md:pb-0">
-      {/* HEADER */}
-      <section className="border-b border-border bg-bg pb-12 md:py-16">
-        <Container className="pt-4 md:pt-0">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-50px" }}
-            variants={fadeUpVariants}
-            transition={{ duration: 0.6 }}
-            className="max-w-3xl"
+    <li className="grid gap-6 py-8 sm:grid-cols-[12rem_1fr]">
+      {event.flyer ? (
+        <a href={encodeURI(event.flyer.src)} className="self-start">
+          <Image
+            src={event.flyer.src}
+            alt={event.flyer.alt}
+            width={event.flyer.width}
+            height={event.flyer.height}
+            sizes="(min-width: 640px) 192px, 100vw"
+            className="h-auto w-full max-w-xs rounded-lg border border-border"
+          />
+        </a>
+      ) : (
+        <div aria-hidden="true" />
+      )}
+      <div>
+        <h3 className="font-display text-xl font-medium text-text">{event.title}</h3>
+        <p className="mt-2 text-sm text-muted">{event.when}</p>
+        {event.location && <p className="text-sm text-muted">{event.location}</p>}
+        {event.description && (
+          <p className="mt-3 max-w-xl leading-7 text-secondary">{event.description}</p>
+        )}
+        {event.zoomUrl && !isPast && (
+          <a
+            href={event.zoomUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-block text-sm font-medium text-gold underline-offset-4 hover:underline"
           >
-            <h1 className="text-4xl font-semibold tracking-tight text-text md:text-5xl lg:text-6xl">
-              Events
-            </h1>
-            <p className="mt-4 max-w-prose text-base leading-relaxed text-muted md:text-lg">
-              Upcoming gatherings, open houses, and classes hosted at masaajid in your area.
-            </p>
-          </motion.div>
-        </Container>
-      </section>
+            Join on Zoom
+          </a>
+        )}
+      </div>
+    </li>
+  );
+}
 
-      {/* EVENTS LIST */}
-      <section className="border-b border-border bg-bg py-16 md:py-24">
+export default function EventsPage() {
+  // today in New York, as YYYY-MM-DD
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date());
+  const upcoming = events
+    .filter((e) => e.endDate >= today)
+    .sort((a, b) => a.endDate.localeCompare(b.endDate));
+  const past = events
+    .filter((e) => e.endDate < today)
+    .sort((a, b) => b.endDate.localeCompare(a.endDate));
+
+  return (
+    <>
+      <PageHeader title="Events" description="Programs and gatherings, online and at local masaajid" />
+
+      <section className="border-b border-border py-12 md:py-16">
         <Container>
-          {/* ── ADD EVENT FLYERS HERE ── */}
-          {(() => {
-            const flyers = [
-              { src: "/PHOTO-2026-04-05-13-32-20.jpg", alt: "Event flyer" },
-              { src: "/his-blessed-footsteps-flyer.png", alt: "His Blessed Footsteps - A Rabi al-Awwal Sirah Series flyer" },
-              // { src: "/next-event.jpg", alt: "Next event" },
-            ];
-            return (
-              <motion.div
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-50px" }}
-                variants={fadeUpVariants}
-                transition={{ duration: 0.6 }}
-                className="mb-12 grid grid-cols-1 gap-6 sm:grid-cols-2"
-              >
-                {flyers.map((f, i) => (
-                  <img
-                    key={i}
-                    src={f.src}
-                    alt={f.alt}
-                    className="w-full rounded-xl border border-border shadow-md object-contain"
-                  />
-                ))}
-              </motion.div>
-            );
-          })()}
-
-          {events.length === 0 ? (
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-100px" }}
-              variants={fadeUpVariants}
-              transition={{ duration: 0.6 }}
-              className="flex flex-col items-center justify-center py-12 text-center"
-            >
-              <div className="flex h-20 w-20 items-center justify-center rounded-full bg-gold/10 mb-6">
-                <Calendar className="h-10 w-10 text-gold/60" />
-              </div>
-              <h3 className="text-xl font-semibold text-text mb-3">
-                No Upcoming Events
-              </h3>
-              <p className="text-muted max-w-md text-base leading-relaxed">
-                Events will be posted here as they are scheduled. Check back soon
-                for upcoming classes and gatherings at masaajid in your area.
-              </p>
-            </motion.div>
+          <SectionHeader title="Upcoming events" />
+          {upcoming.length === 0 ? (
+            <p className="mt-4 text-secondary">No upcoming events are scheduled right now</p>
           ) : (
-            (() => {
-              const today = new Date();
-              today.setHours(0, 0, 0, 0);
-
-              const withDates = events.map((event) => ({
-                event,
-                parsedDate: new Date(event.date),
-              }));
-
-              const upcomingEvents = withDates
-                .filter(({ parsedDate }) => !isNaN(parsedDate.getTime()) && parsedDate >= today)
-                .sort((a, b) => a.parsedDate.getTime() - b.parsedDate.getTime());
-
-              const previousEvents = withDates
-                .filter(({ parsedDate }) => isNaN(parsedDate.getTime()) || parsedDate < today)
-                .sort((a, b) => b.parsedDate.getTime() - a.parsedDate.getTime());
-
-              const EventCard = ({
-                event,
-                index,
-              }: {
-                event: (typeof events)[number];
-                index: number;
-              }) => (
-                <motion.div
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true, margin: "-50px" }}
-                  variants={fadeUpVariants}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="rounded-2xl border border-border bg-surface p-6 shadow-sm"
-                >
-                  <h3 className="text-xl font-semibold text-text mb-3">
-                    {event.title}
-                  </h3>
-                  <div className="flex flex-col gap-2 mb-4">
-                    <div className="flex items-center gap-2 text-sm text-muted">
-                      <Calendar className="h-4 w-4 text-gold flex-shrink-0" />
-                      <span>{event.date}{event.time ? ` · ${event.time}` : ""}</span>
-                    </div>
-                    {event.location && (
-                      <div className="flex items-center gap-2 text-sm text-muted">
-                        <MapPin className="h-4 w-4 text-gold flex-shrink-0" />
-                        <span>{event.location}</span>
-                      </div>
-                    )}
-                  </div>
-                  {event.description && (
-                    <p className="text-base leading-relaxed text-muted">{event.description}</p>
-                  )}
-                  {event.zoomUrl && (
-                    <a
-                      href={event.zoomUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-gold hover:underline"
-                    >
-                      <Video className="h-4 w-4" />
-                      Join on Zoom
-                    </a>
-                  )}
-                </motion.div>
-              );
-
-              return (
-                <div className="max-w-3xl space-y-16">
-                  <div>
-                    <h2 className="text-2xl font-semibold text-text mb-6">
-                      Upcoming Events
-                    </h2>
-                    {upcomingEvents.length === 0 ? (
-                      <p className="text-muted text-base leading-relaxed">
-                        No upcoming events scheduled at this time.
-                      </p>
-                    ) : (
-                      <div className="space-y-6">
-                        {upcomingEvents.map(({ event }, index) => (
-                          <EventCard key={event.title + event.date} event={event} index={index} />
-                        ))}
-                      </div>
-                    )}
-                  </div>
-
-                  <div>
-                    <h2 className="text-2xl font-semibold text-text mb-6">
-                      Previous Events
-                    </h2>
-                    {previousEvents.length === 0 ? (
-                      <p className="text-muted text-base leading-relaxed">
-                        No previous events to show yet.
-                      </p>
-                    ) : (
-                      <div className="space-y-6">
-                        {previousEvents.map(({ event }, index) => (
-                          <EventCard key={event.title + event.date} event={event} index={index} />
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                </div>
-              );
-            })()
+            <ul className="mt-4 max-w-3xl divide-y divide-border">
+              {upcoming.map((event) => (
+                <EventRow key={event.title} event={event} isPast={false} />
+              ))}
+            </ul>
           )}
         </Container>
       </section>
 
-    </div>
+      {past.length > 0 && (
+        <section className="py-12 md:py-16">
+          <Container>
+            <SectionHeader title="Past events" />
+            <ul className="mt-4 max-w-3xl divide-y divide-border">
+              {past.map((event) => (
+                <EventRow key={event.title} event={event} isPast />
+              ))}
+            </ul>
+          </Container>
+        </section>
+      )}
+    </>
   );
 }

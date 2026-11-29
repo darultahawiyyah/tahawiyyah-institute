@@ -14,17 +14,16 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         className={cn(
           "inline-flex items-center justify-center rounded-lg font-medium transition-colors",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
-          "disabled:opacity-50 disabled:cursor-not-allowed",
+                    "disabled:opacity-50 disabled:cursor-not-allowed",
           {
             // Variants
-            "bg-gold text-bg hover:bg-gold2": variant === "primary",
-            "border border-gold text-gold hover:bg-gold/10": variant === "outline",
+            "bg-primary text-on-primary hover:bg-primary-hover": variant === "primary",
+            "border border-border bg-surface2 text-text hover:border-gold/60": variant === "outline",
             "text-text hover:bg-surface": variant === "ghost",
             // Sizes
-            "h-8 px-3 text-sm": size === "sm",
-            "h-10 px-4 text-base": size === "md",
-            "h-12 px-6 text-lg": size === "lg",
+            "h-9 px-4 text-sm": size === "sm",
+            "h-10 px-4 text-sm": size === "md",
+            "h-12 px-6 text-base": size === "lg",
           },
           className
         )}
@@ -52,16 +51,15 @@ const ButtonLink = React.forwardRef<HTMLAnchorElement, ButtonLinkProps>(
         ref={ref}
         className={cn(
           "inline-flex items-center justify-center rounded-lg font-medium transition-colors",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
-          {
+                    {
             // Variants
-            "bg-gold text-bg hover:bg-gold2": variant === "primary",
-            "border border-gold text-gold hover:bg-gold/10": variant === "outline",
+            "bg-primary text-on-primary hover:bg-primary-hover": variant === "primary",
+            "border border-border bg-surface2 text-text hover:border-gold/60": variant === "outline",
             "text-text hover:bg-surface": variant === "ghost",
             // Sizes
-            "h-8 px-3 text-sm": size === "sm",
-            "h-10 px-4 text-base": size === "md",
-            "h-12 px-6 text-lg": size === "lg",
+            "h-9 px-4 text-sm": size === "sm",
+            "h-10 px-4 text-sm": size === "md",
+            "h-12 px-6 text-base": size === "lg",
           },
           className
         )}

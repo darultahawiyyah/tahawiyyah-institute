@@ -1,20 +1,12 @@
-"use client";
-
 import * as React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { motion } from "framer-motion";
-import { MapPin, Clock, User, BookOpen } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Card, CardContent } from "@/components/ui/Card";
 import { ButtonLink } from "@/components/ui/Button";
 import { Divider } from "@/components/ui/Divider";
 import { semester1Courses } from "@/lib/curriculum-data";
-
-const fadeUpVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0 },
-};
+import { sessionFor } from "@/lib/schedule-data";
 
 export default function CourseDetailPage({
   params,
@@ -32,14 +24,9 @@ export default function CourseDetailPage({
     <div className="min-h-screen bg-bg py-16 md:py-24">
       <Container>
         {/* Breadcrumb */}
-        <motion.nav
-          variants={fadeUpVariants}
-          initial="hidden"
-          animate="visible"
-          transition={{ duration: 0.4 }}
+        <nav
           className="mb-8"
-          aria-label="Breadcrumb"
-        >
+          aria-label="Breadcrumb">
           <ol className="flex items-center gap-2 text-sm text-muted">
             <li>
               <Link href="/curriculum" className="transition-colors hover:text-gold">
@@ -53,79 +40,71 @@ export default function CourseDetailPage({
             </li>
             <li className="text-text font-medium">{course.code}</li>
           </ol>
-        </motion.nav>
+        </nav>
 
         {/* Course Header */}
-        <motion.div
-          variants={fadeUpVariants}
-          initial="hidden"
-          animate="visible"
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="mb-12"
-        >
-          <span className="text-sm font-semibold uppercase tracking-wide text-gold">
-            {course.code}
-          </span>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-text md:text-4xl lg:text-5xl">
+        <div
+          className="mb-12">
+          <p className="flex items-center gap-4">
+            <span className="text-sm tabular-nums text-muted">{course.code}</span>
+            <span lang="ar" dir="rtl" className="font-arabic text-3xl leading-[1.8] text-gold">
+              {sessionFor(course.slug)?.arabic}
+            </span>
+          </p>
+          <h1 className="mt-2 max-w-3xl font-display text-3xl font-medium tracking-tight text-text md:text-4xl">
             {course.fullName}
           </h1>
-        </motion.div>
+        </div>
 
         <div className="grid gap-8 lg:grid-cols-3">
           {/* Main Content */}
           <div className="space-y-10 lg:col-span-2">
             {/* Description */}
-            <motion.section
-              variants={fadeUpVariants}
-              initial="hidden"
-              animate="visible"
-              transition={{ duration: 0.5, delay: 0.2 }}
-            >
-              <h2 className="text-2xl font-semibold text-text">Course Description</h2>
+            <section>
+              <h2 className="mb-4 font-display text-2xl font-medium text-text">Course description</h2>
               <Divider />
-              <p className="mt-4 text-base leading-relaxed text-muted md:text-lg">
+              <p className="mt-4 max-w-2xl text-base leading-7 text-secondary">
                 {course.description}
               </p>
-            </motion.section>
+            </section>
 
             {/* Primary Texts */}
-            <motion.section
-              variants={fadeUpVariants}
-              initial="hidden"
-              animate="visible"
-              transition={{ duration: 0.5, delay: 0.3 }}
-            >
-              <h2 className="text-2xl font-semibold text-text">Primary Texts</h2>
+            <section>
+              <h2 className="mb-4 font-display text-2xl font-medium text-text">Primary texts</h2>
               <Divider />
               <ul className="mt-4 space-y-2">
-                {course.texts.map((text, i) => (
-                  <li key={i} className="flex items-start gap-3">
-                    <BookOpen className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                    <span className="text-base text-muted">{text}</span>
-                  </li>
-                ))}
+                {course.texts.map((text) => {
+                  const isArabic = /^[\u0600-\u06FF]/.test(text);
+                  return (
+                    <li key={text} className="text-base text-secondary">
+                      {text === "TBA" ? (
+                        "To be announced"
+                      ) : isArabic ? (
+                        <span lang="ar" dir="rtl" className="inline-block font-arabic text-xl leading-9">
+                          {text}
+                        </span>
+                      ) : (
+                        text
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
-            </motion.section>
+            </section>
           </div>
 
           {/* Sidebar */}
           <div className="space-y-6">
             {/* Course Info */}
-            <motion.div
-              variants={fadeUpVariants}
-              initial="hidden"
-              animate="visible"
-              transition={{ duration: 0.5, delay: 0.35 }}
-            >
+            <div>
               <Card>
-                <CardContent className="pt-6 space-y-5">
-                  <h3 className="text-lg font-semibold text-text">Course Info</h3>
+                <CardContent className="space-y-4">
+                  <h3 className="text-lg font-semibold text-text">Course details</h3>
 
                   {/* Instructor */}
                   <div className="flex items-start gap-3">
-                    <User className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wide text-muted">
+                      <p className="text-sm text-muted">
                         Instructor
                       </p>
                       {course.instructor && course.instructorSlug ? (
@@ -145,9 +124,8 @@ export default function CourseDetailPage({
 
                   {/* Location */}
                   <div className="flex items-start gap-3">
-                    <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wide text-muted">
+                      <p className="text-sm text-muted">
                         Location
                       </p>
                       <p className="mt-0.5 text-sm text-text">{course.location}</p>
@@ -158,9 +136,8 @@ export default function CourseDetailPage({
 
                   {/* Schedule */}
                   <div className="flex items-start gap-3">
-                    <Clock className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wide text-muted">
+                      <p className="text-sm text-muted">
                         Schedule
                       </p>
                       <p className="mt-0.5 text-sm text-text">{course.schedule}</p>
@@ -168,41 +145,31 @@ export default function CourseDetailPage({
                   </div>
                 </CardContent>
               </Card>
-            </motion.div>
+            </div>
 
             {/* Apply CTA */}
-            <motion.div
-              variants={fadeUpVariants}
-              initial="hidden"
-              animate="visible"
-              transition={{ duration: 0.5, delay: 0.4 }}
-            >
-              <Card className="border-gold/20 bg-surface2 ring-1 ring-gold/10">
-                <CardContent className="pt-6">
+            <div>
+              <Card>
+                <CardContent>
                   <p className="mb-4 text-sm leading-relaxed text-muted">
                     Interested in taking this course? Apply to join the program.
                   </p>
                   <ButtonLink href="/apply" variant="primary" size="md" className="w-full text-center">
-                    Apply Now
+                    Apply now
                   </ButtonLink>
                 </CardContent>
               </Card>
-            </motion.div>
+            </div>
           </div>
         </div>
 
         {/* Back Link */}
-        <motion.div
-          variants={fadeUpVariants}
-          initial="hidden"
-          animate="visible"
-          transition={{ duration: 0.5, delay: 0.45 }}
-          className="mt-16"
-        >
+        <div
+          className="mt-16">
           <ButtonLink href="/curriculum" variant="outline" size="md">
-            ← Back to Curriculum
+            Back to curriculum
           </ButtonLink>
-        </motion.div>
+        </div>
       </Container>
     </div>
   );

@@ -43,13 +43,12 @@ export function AccordionItem({
         onKeyDown={handleKeyDown}
         className={cn(
           "flex w-full items-center justify-between py-4 text-left transition-colors",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
           "hover:text-gold"
         )}
         aria-expanded={isOpen}
         aria-controls={`accordion-content-${title}`}
       >
-        <span className="text-lg font-semibold text-text md:text-xl">
+        <span className="text-base font-medium text-text">
           {title}
         </span>
         <svg
@@ -65,7 +64,7 @@ export function AccordionItem({
           <path
             strokeLinecap="round"
             strokeLinejoin="round"
-            strokeWidth={2}
+            strokeWidth={1.5}
             d="M19 9l-7 7-7-7"
           />
         </svg>
@@ -74,7 +73,7 @@ export function AccordionItem({
         id={`accordion-content-${title}`}
         ref={contentRef}
         className={cn(
-          "overflow-hidden transition-all duration-300 ease-in-out",
+          "overflow-hidden transition-opacity duration-150",
           isOpen ? "opacity-100" : "opacity-0"
         )}
         style={{
@@ -82,7 +81,7 @@ export function AccordionItem({
         }}
         aria-hidden={!isOpen}
       >
-        <div className="pb-4 text-base leading-relaxed text-muted md:text-lg">
+        <div className="pb-4 text-base leading-7 text-secondary">
           {children}
         </div>
       </div>
@@ -97,7 +96,7 @@ export interface AccordionProps {
 
 export function Accordion({ children, className }: AccordionProps) {
   return (
-    <div className={cn("space-y-0 rounded-2xl border border-border bg-surface p-6 md:p-8", className)}>
+    <div className={cn("space-y-0 rounded-xl border border-border bg-surface px-6 py-2", className)}>
       {children}
     </div>
   );

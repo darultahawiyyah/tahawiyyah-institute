@@ -1,25 +1,8 @@
-"use client";
-
 import * as React from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { Container } from "@/components/ui/Container";
-import { SectionHeader } from "@/components/ui/SectionHeader";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { Card, CardContent } from "@/components/ui/Card";
-import { cn } from "@/lib/cn";
-
-const fadeUpVariants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0 },
-};
-
-const staggerContainer = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.1 },
-  },
-};
 
 const teachers = [
   {
@@ -95,86 +78,53 @@ function Initials({ name }: { name: string }) {
 
 export default function TeachersPage() {
   return (
-    <div className="relative min-h-screen bg-bg py-16 md:py-24">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(201,169,97,0.10)_0%,transparent_60%)] pointer-events-none" />
-      <Container className="relative">
-
-        {/* Page Header */}
-        <motion.div
-          variants={fadeUpVariants}
-          initial="hidden"
-          animate="visible"
-          transition={{ duration: 0.5 }}
-        >
-          <SectionHeader
-            eyebrow="Our Faculty"
-            title="Meet Our Faculty"
-            description="Our instructors are dedicated scholars with years of study and teaching experience. Get to know the educators guiding your journey through the Ṭaḥāwiyyah program."
-          />
-        </motion.div>
-
+    <>
+      <PageHeader
+        title="Faculty"
+        description="Our instructors are scholars with years of study and teaching experience"
+      />
+      <Container className="py-12 md:py-16">
         {/* Teachers Grid */}
-        <motion.div
-          className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
-          initial="hidden"
-          animate="visible"
-          variants={staggerContainer}
-        >
+        <div
+          className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {teachers.map((teacher, index) => (
-            <motion.div
-              key={teacher.slug}
-              variants={fadeUpVariants}
-              transition={{ duration: 0.5, delay: index * 0.08 }}
-            >
+            <div
+              key={teacher.slug}>
               <Link
                 href={`/teachers/${teacher.slug}`}
-                className="group block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-2xl"
+                className="group block h-full rounded-xl"
               >
-                <Card className="h-full overflow-hidden transition-all duration-300 group-hover:shadow-xl group-hover:-translate-y-1">
+                <Card className="h-full transition-colors group-hover:border-gold/50">
                   {/* Accent bar */}
-                  <div className="h-2 rounded-t-2xl bg-gradient-to-r from-gold to-gold2" />
 
-                  <CardContent className="pt-6 space-y-5">
+                  <CardContent className="space-y-4">
                     {/* Avatar + Name */}
                     <div className="flex items-center gap-4">
-                      <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-gold/20 to-gold2/35 text-xl font-semibold text-gold ring-2 ring-gold/15 shadow-sm">
+                      <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-border bg-surface2 font-display text-xl font-medium text-gold">
                         <Initials name={teacher.name} />
                       </div>
                       <div className="min-w-0">
-                        <h3 className="font-display text-lg font-semibold text-text group-hover:text-gold transition-colors leading-snug">
+                        <h3 className="font-display text-lg font-medium leading-snug text-text">
                           {teacher.name}
                         </h3>
                       </div>
                     </div>
 
                     {/* Summary */}
-                    <p className="text-sm leading-relaxed text-muted line-clamp-3">
+                    <p className="line-clamp-3 text-sm leading-6 text-secondary">
                       {teacher.summary}
                     </p>
 
-                    {/* CTA */}
-                    <span className={cn(
-                      "inline-flex items-center gap-1 text-sm font-medium text-gold transition-colors",
-                      "group-hover:text-gold2"
-                    )}>
-                      View Full Biography
-                      <svg
-                        className="h-4 w-4 transition-transform group-hover:translate-x-1"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        strokeWidth={2}
-                      >
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                      </svg>
+                    <span className="inline-block text-sm font-medium text-gold underline-offset-4 group-hover:underline">
+                      Read biography
                     </span>
                   </CardContent>
                 </Card>
               </Link>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
       </Container>
-    </div>
+    </>
   );
 }

@@ -3,11 +3,11 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Schedule",
   description:
-    "View our online class schedule. Class days and times are TBA.",
+    "Weekly class schedule: Monday and Tuesday online, Saturday in person at Masjid Hanafiyyah.",
   openGraph: {
     title: "Schedule - Tahawiyyah Institute",
     description:
-      "Fully online program with flexible learning that accommodates different schedules and time zones.",
+      "Monday and Tuesday classes online, Saturday classes in person at Masjid Hanafiyyah.",
   },
 };
 

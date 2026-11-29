@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Apply - Tahawiyyah Institute",
     description:
-      "Take the first step towards deepening your Islamic knowledge. Applications are now open for April 2025.",
+      "Take the first step towards deepening your Islamic knowledge.",
   },
 };
 

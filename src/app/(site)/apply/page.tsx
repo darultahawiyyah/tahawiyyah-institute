@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
+import { PageHeader } from "@/components/ui/PageHeader";
 import {
   CheckCircle2,
   XCircle,
@@ -22,11 +23,6 @@ import { cn } from "@/lib/cn";
 
 const PER_COURSE_FEE = 80;
 const SEMESTER_FEE = 200;
-
-const fadeUpVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0 },
-};
 
 type TrackType = "madani" | "individual" | "";
 
@@ -234,26 +230,7 @@ export default function Apply() {
 
   return (
     <div className="min-h-screen bg-bg">
-      {/* HEADER */}
-      <section className="border-b border-border bg-bg pb-12 md:py-16">
-        <Container className="pt-4 md:pt-0">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-50px" }}
-            variants={fadeUpVariants}
-            transition={{ duration: 0.6 }}
-            className="max-w-3xl"
-          >
-            <h1 className="text-4xl font-semibold tracking-tight text-text md:text-5xl lg:text-6xl">
-              Apply Now
-            </h1>
-            <p className="mt-4 max-w-prose text-base leading-relaxed text-muted md:text-lg">
-              Take the first step towards deepening your Islamic knowledge.
-            </p>
-          </motion.div>
-        </Container>
-      </section>
+      <PageHeader title="Apply" description="Semester 1 is for brothers. The application has three steps" />
 
       {/* MAIN CONTENT */}
       <section className="border-b border-border bg-surface2 py-16 md:py-24">
@@ -261,8 +238,8 @@ export default function Apply() {
           {/* STEP INDICATOR */}
           <div className="mb-10 flex items-center gap-3 max-w-lg mx-auto">
             {[
-              { n: 1, label: "Your Info" },
-              { n: 2, label: "Choose Track" },
+              { n: 1, label: "Your info" },
+              { n: 2, label: "Choose track" },
               { n: 3, label: "Payment" },
             ].map(({ n, label }, i) => (
               <React.Fragment key={n}>
@@ -271,7 +248,7 @@ export default function Apply() {
                     className={cn(
                       "flex h-9 w-9 items-center justify-center rounded-full text-sm font-semibold transition-colors",
                       step === n
-                        ? "bg-gold text-white"
+                        ? "bg-primary text-on-primary"
                         : step > n
                         ? "bg-gold/20 text-gold"
                         : "bg-surface border border-border text-muted"
@@ -302,32 +279,28 @@ export default function Apply() {
 
           {/* SUCCESS BANNER */}
           {submitStatus === "success" && (
-            <motion.div
-              initial="hidden"
-              animate="visible"
-              variants={fadeUpVariants}
-              className="mb-8 max-w-lg mx-auto rounded-lg border border-green-500/30 bg-green-500/10 p-5"
-            >
+            <div
+              className="mb-8 max-w-lg mx-auto rounded-lg border border-success/40 bg-success/10 p-5">
               <div className="flex items-start gap-3">
-                <CheckCircle2 className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                <CheckCircle2 className="h-5 w-5 text-success mt-0.5 flex-shrink-0" />
                 <div>
-                  <p className="font-semibold text-green-700">Application submitted!</p>
-                  <p className="mt-1 text-sm text-green-600">
+                  <p className="font-semibold text-success">Application submitted</p>
+                  <p className="mt-1 text-sm text-success">
                     JazakAllahu khayran. You will receive an email with further enrollment and payment information inshallah.
                   </p>
                 </div>
               </div>
-            </motion.div>
+            </div>
           )}
 
           {/* ERROR BANNER */}
           {submitStatus === "error" && (
-            <div className="mb-8 max-w-lg mx-auto rounded-lg border border-red-500/30 bg-red-500/10 p-4">
+            <div className="mb-8 max-w-lg mx-auto rounded-lg border border-danger/40 bg-danger/10 p-4">
               <div className="flex items-center gap-3">
-                <XCircle className="h-5 w-5 text-red-500 flex-shrink-0" />
+                <XCircle className="h-5 w-5 text-danger flex-shrink-0" />
                 <div>
-                  <p className="font-medium text-red-700">Submission failed</p>
-                  <p className="mt-1 text-sm text-red-600">{errorMessage}</p>
+                  <p className="font-medium text-danger">Submission failed</p>
+                  <p className="mt-1 text-sm text-danger">{errorMessage}</p>
                 </div>
               </div>
             </div>
@@ -335,25 +308,19 @@ export default function Apply() {
 
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
             {/* LEFT: INFO PANEL */}
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-100px" }}
-              variants={fadeUpVariants}
-              transition={{ duration: 0.6 }}
-              className="space-y-8"
-            >
+            <div
+              className="space-y-8">
               {step === 1 && (
                 <div>
-                  <h2 className="mb-4 text-2xl font-semibold text-text md:text-3xl">
-                    Begin Your Journey
+                  <h2 className="mb-4 font-display text-2xl font-medium text-text">
+                    About the program
                   </h2>
-                  <p className="mb-4 max-w-prose text-base leading-relaxed text-muted md:text-lg">
-                    Our comprehensive Islamic studies program is designed to
+                  <p className="mb-4 max-w-prose text-base leading-7 text-secondary">
+                    Our Islamic studies program is designed to
                     provide you with authentic knowledge rooted in the traditional
                     Islamic sciences.
                   </p>
-                  <p className="max-w-prose text-base leading-relaxed text-muted md:text-lg">
+                  <p className="max-w-prose text-base leading-7 text-secondary">
                     Join a community of dedicated students committed to
                     understanding and applying Islamic principles in their daily
                     lives.
@@ -363,10 +330,10 @@ export default function Apply() {
 
               {step === 2 && (
                 <div>
-                  <h2 className="mb-4 text-2xl font-semibold text-text md:text-3xl">
-                    Choose Your Track
+                  <h2 className="mb-4 font-display text-2xl font-medium text-text">
+                    Choose your track
                   </h2>
-                  <p className="mb-6 max-w-prose text-base leading-relaxed text-muted md:text-lg">
+                  <p className="mb-6 max-w-prose text-base leading-7 text-secondary">
                     Select the Masjid Ḥanafiyyah Track to enroll in the full program, or
                     choose individual courses that fit your schedule and goals.
                   </p>
@@ -391,10 +358,10 @@ export default function Apply() {
 
               {step === 3 && (
                 <div>
-                  <h2 className="mb-4 text-2xl font-semibold text-text md:text-3xl">
+                  <h2 className="mb-4 font-display text-2xl font-medium text-text">
                     Review &amp; Submit
                   </h2>
-                  <p className="mb-4 max-w-prose text-base leading-relaxed text-muted md:text-lg">
+                  <p className="mb-4 max-w-prose text-base leading-7 text-secondary">
                     Review your application summary and acknowledge the tuition below. After submitting, you will receive an email with further enrollment and payment details.
                   </p>
                   <div className="rounded-xl border border-gold/20 bg-gold/5 p-5 space-y-2 text-sm">
@@ -416,7 +383,7 @@ export default function Apply() {
                       </p>
                     </div>
                     <div className="border-t border-gold/20 pt-3 mt-1 space-y-1.5">
-                      <p className="text-xs font-semibold text-text uppercase tracking-wide">How to Pay</p>
+                      <p className="text-xs font-semibold text-text">How to Pay</p>
                       <p className="text-sm text-muted">
                         Zelle to: <span className="font-medium text-text select-all">darultahawiyyah@gmail.com</span>
                       </p>
@@ -431,22 +398,22 @@ export default function Apply() {
               {/* WHAT HAPPENS NEXT (step 1 only) */}
               {step === 1 && (
                 <div>
-                  <h3 className="mb-6 text-xl font-semibold text-text">What Happens Next</h3>
+                  <h3 className="mb-6 font-display text-xl font-medium text-text">What happens next</h3>
                   <div className="space-y-4">
                     {[
                       {
                         step: "1",
-                        title: "Fill Out Your Information",
+                        title: "Fill out your information",
                         description: "Provide your personal details and choose your learning track.",
                       },
                       {
                         step: "2",
-                        title: "Send Payment",
+                        title: "Send payment",
                         description: "Send your enrollment fee via Zelle to confirm your spot.",
                       },
                       {
                         step: "3",
-                        title: "Start Learning",
+                        title: "Start learning",
                         description: "Once confirmed, you will be contacted with further details on payment and class registration.",
                       },
                     ].map((item) => (
@@ -471,22 +438,16 @@ export default function Apply() {
                   never share your data with third parties.
                 </p>
               </div>
-            </motion.div>
+            </div>
 
             {/* RIGHT: FORM */}
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-100px" }}
-              variants={fadeUpVariants}
-              transition={{ duration: 0.6, delay: 0.2 }}
-            >
+            <div>
               <Card>
                 <CardHeader>
                   <CardTitle className="text-2xl">
-                    {step === 1 && "Your Information"}
-                    {step === 2 && "Choose Track"}
-                    {step === 3 && "Confirm Payment"}
+                    {step === 1 && "Your information"}
+                    {step === 2 && "Choose track"}
+                    {step === 3 && "Confirm payment"}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -498,7 +459,7 @@ export default function Apply() {
                         {/* First Name */}
                         <div>
                           <label htmlFor="firstName" className="mb-2 block text-sm font-medium text-text">
-                            First Name <span className="text-red-500">*</span>
+                            First name <span className="text-danger">*</span>
                           </label>
                           <input
                             id="firstName"
@@ -506,20 +467,20 @@ export default function Apply() {
                             value={formData.firstName}
                             onChange={(e) => update("firstName", e.target.value)}
                             className={cn(
-                              "w-full rounded-xl border border-border bg-surface px-4 py-3 text-text transition-colors",
-                              "focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-bg",
-                              errors.firstName && "border-red-500/50"
+                              "w-full rounded-lg border border-border bg-bg px-4 py-3 text-text transition-colors",
+                              "focus:border-gold",
+                              errors.firstName && "border-danger"
                             )}
                           />
                           {errors.firstName && (
-                            <p className="mt-1 text-sm text-red-500">{errors.firstName}</p>
+                            <p className="mt-1 text-sm text-danger">{errors.firstName}</p>
                           )}
                         </div>
 
                         {/* Last Name */}
                         <div>
                           <label htmlFor="lastName" className="mb-2 block text-sm font-medium text-text">
-                            Last Name <span className="text-red-500">*</span>
+                            Last name <span className="text-danger">*</span>
                           </label>
                           <input
                             id="lastName"
@@ -527,20 +488,20 @@ export default function Apply() {
                             value={formData.lastName}
                             onChange={(e) => update("lastName", e.target.value)}
                             className={cn(
-                              "w-full rounded-xl border border-border bg-surface px-4 py-3 text-text transition-colors",
-                              "focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-bg",
-                              errors.lastName && "border-red-500/50"
+                              "w-full rounded-lg border border-border bg-bg px-4 py-3 text-text transition-colors",
+                              "focus:border-gold",
+                              errors.lastName && "border-danger"
                             )}
                           />
                           {errors.lastName && (
-                            <p className="mt-1 text-sm text-red-500">{errors.lastName}</p>
+                            <p className="mt-1 text-sm text-danger">{errors.lastName}</p>
                           )}
                         </div>
 
                         {/* Email */}
                         <div>
                           <label htmlFor="email" className="mb-2 block text-sm font-medium text-text">
-                            Email <span className="text-red-500">*</span>
+                            Email <span className="text-danger">*</span>
                           </label>
                           <input
                             id="email"
@@ -548,20 +509,20 @@ export default function Apply() {
                             value={formData.email}
                             onChange={(e) => update("email", e.target.value)}
                             className={cn(
-                              "w-full rounded-xl border border-border bg-surface px-4 py-3 text-text transition-colors",
-                              "focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-bg",
-                              errors.email && "border-red-500/50"
+                              "w-full rounded-lg border border-border bg-bg px-4 py-3 text-text transition-colors",
+                              "focus:border-gold",
+                              errors.email && "border-danger"
                             )}
                           />
                           {errors.email && (
-                            <p className="mt-1 text-sm text-red-500">{errors.email}</p>
+                            <p className="mt-1 text-sm text-danger">{errors.email}</p>
                           )}
                         </div>
 
                         {/* Phone */}
                         <div>
                           <label htmlFor="phone" className="mb-2 block text-sm font-medium text-text">
-                            Phone <span className="text-red-500">*</span>
+                            Phone <span className="text-danger">*</span>
                           </label>
                           <input
                             id="phone"
@@ -569,25 +530,25 @@ export default function Apply() {
                             value={formData.phone}
                             onChange={(e) => update("phone", e.target.value)}
                             className={cn(
-                              "w-full rounded-xl border border-border bg-surface px-4 py-3 text-text transition-colors",
-                              "focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-bg",
-                              errors.phone && "border-red-500/50"
+                              "w-full rounded-lg border border-border bg-bg px-4 py-3 text-text transition-colors",
+                              "focus:border-gold",
+                              errors.phone && "border-danger"
                             )}
                           />
                           {errors.phone && (
-                            <p className="mt-1 text-sm text-red-500">{errors.phone}</p>
+                            <p className="mt-1 text-sm text-danger">{errors.phone}</p>
                           )}
                         </div>
 
                         {/* Brothers only notice */}
                         <div className="rounded-xl border border-gold/30 bg-gold/5 px-4 py-3">
-                          <p className="text-sm font-medium text-gold">Brothers Only — Semester 1</p>
+                          <p className="text-sm font-medium text-gold">Semester 1 is for brothers</p>
                         </div>
 
                         {/* Previous Studies */}
                         <div>
                           <label htmlFor="previousStudies" className="mb-2 block text-sm font-medium text-text">
-                            Previous Islamic Studies <span className="text-red-500">*</span>
+                            Previous Islamic studies <span className="text-danger">*</span>
                           </label>
                           <p className="mb-2 text-xs text-muted">
                             Describe any prior Qurʾān, Arabic, or Islamic education you have received.
@@ -598,13 +559,13 @@ export default function Apply() {
                             value={formData.previousStudies}
                             onChange={(e) => update("previousStudies", e.target.value)}
                             className={cn(
-                              "w-full resize-none rounded-xl border border-border bg-surface px-4 py-3 text-text transition-colors",
-                              "focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-bg",
-                              errors.previousStudies && "border-red-500/50"
+                              "w-full resize-none rounded-lg border border-border bg-bg px-4 py-3 text-text transition-colors",
+                              "focus:border-gold",
+                              errors.previousStudies && "border-danger"
                             )}
                           />
                           {errors.previousStudies && (
-                            <p className="mt-1 text-sm text-red-500">{errors.previousStudies}</p>
+                            <p className="mt-1 text-sm text-danger">{errors.previousStudies}</p>
                           )}
                         </div>
 
@@ -618,7 +579,7 @@ export default function Apply() {
                             rows={3}
                             value={formData.notes}
                             onChange={(e) => update("notes", e.target.value)}
-                            className="w-full resize-none rounded-xl border border-border bg-surface px-4 py-3 text-text transition-colors focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-bg"
+                            className="w-full resize-none rounded-lg border border-border bg-bg px-4 py-3 text-text transition-colors focus:border-gold"
                           />
                         </div>
 
@@ -629,7 +590,7 @@ export default function Apply() {
                           onClick={goNext}
                           className="w-full"
                         >
-                          Next: Choose Track
+                          Next: choose track
                           <ArrowRight className="ml-2 h-4 w-4" />
                         </Button>
                       </>
@@ -641,7 +602,7 @@ export default function Apply() {
                         {/* Track type */}
                         <div>
                           <p className="mb-3 text-sm font-medium text-text">
-                            Select a Track <span className="text-red-500">*</span>
+                            Select a Track <span className="text-danger">*</span>
                           </p>
                           <div className="space-y-3">
                             {[
@@ -668,7 +629,7 @@ export default function Apply() {
                                     }
                                   }}
                                   className={cn(
-                                    "w-full rounded-xl border-2 p-4 text-left transition-all",
+                                    "w-full rounded-xl border-2 p-4 text-left transition-colors",
                                     formData.trackType === opt.value
                                       ? "border-gold bg-gold/5"
                                       : "border-border bg-surface hover:border-gold/40"
@@ -679,7 +640,7 @@ export default function Apply() {
                                       className={cn(
                                         "h-4 w-4 rounded-full border-2 flex-shrink-0 transition-colors",
                                         formData.trackType === opt.value
-                                          ? "border-gold bg-gold"
+                                          ? "border-primary bg-primary"
                                           : "border-border"
                                       )}
                                     />
@@ -693,12 +654,12 @@ export default function Apply() {
                                 {/* Semester selector for Masjid Ḥanafiyyah Track */}
                                 {opt.value === "madani" && formData.trackType === "madani" && (
                                   <div className="mt-2 ml-4">
-                                    <p className="mb-2 text-xs font-medium text-muted uppercase tracking-wide">Select Semester</p>
+                                    <p className="mb-2 text-xs font-medium text-muted">Select Semester</p>
                                     <button
                                       type="button"
                                       onClick={() => update("madaniSemester", "semester1")}
                                       className={cn(
-                                        "w-full rounded-xl border-2 px-4 py-3 text-left text-sm transition-all",
+                                        "w-full rounded-xl border-2 px-4 py-3 text-left text-sm transition-colors",
                                         formData.madaniSemester === "semester1"
                                           ? "border-gold bg-gold/5 font-medium text-text"
                                           : "border-border bg-surface text-muted hover:border-gold/40"
@@ -709,7 +670,7 @@ export default function Apply() {
                                           className={cn(
                                             "h-4 w-4 rounded-full border-2 flex-shrink-0 transition-colors",
                                             formData.madaniSemester === "semester1"
-                                              ? "border-gold bg-gold"
+                                              ? "border-primary bg-primary"
                                               : "border-border"
                                           )}
                                         />
@@ -717,7 +678,7 @@ export default function Apply() {
                                       </div>
                                     </button>
                                     {errors.madaniSemester && (
-                                      <p className="mt-1 text-sm text-red-500">{errors.madaniSemester}</p>
+                                      <p className="mt-1 text-sm text-danger">{errors.madaniSemester}</p>
                                     )}
                                   </div>
                                 )}
@@ -725,7 +686,7 @@ export default function Apply() {
                             ))}
                           </div>
                           {errors.trackType && (
-                            <p className="mt-2 text-sm text-red-500">{errors.trackType}</p>
+                            <p className="mt-2 text-sm text-danger">{errors.trackType}</p>
                           )}
                         </div>
 
@@ -733,7 +694,7 @@ export default function Apply() {
                         {formData.trackType === "individual" && (
                           <div>
                             <p className="mb-3 text-sm font-medium text-text">
-                              Select Courses <span className="text-red-500">*</span>
+                              Select Courses <span className="text-danger">*</span>
                             </p>
                             <div className="space-y-2">
                               {individualCourseOptions.map((course) => {
@@ -744,7 +705,7 @@ export default function Apply() {
                                     type="button"
                                     onClick={() => toggleCourse(course.value)}
                                     className={cn(
-                                      "w-full rounded-xl border px-4 py-3 text-left text-sm transition-all",
+                                      "w-full rounded-xl border px-4 py-3 text-left text-sm transition-colors",
                                       checked
                                         ? "border-gold bg-gold/5 font-medium text-text"
                                         : "border-border bg-surface text-muted hover:border-gold/40"
@@ -754,11 +715,11 @@ export default function Apply() {
                                       <div
                                         className={cn(
                                           "h-4 w-4 rounded border-2 flex-shrink-0 flex items-center justify-center transition-colors",
-                                          checked ? "border-gold bg-gold" : "border-border"
+                                          checked ? "border-primary bg-primary" : "border-border"
                                         )}
                                       >
                                         {checked && (
-                                          <svg className="h-2.5 w-2.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                                          <svg className="h-2.5 w-2.5 text-on-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
                                             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                                           </svg>
                                         )}
@@ -770,7 +731,7 @@ export default function Apply() {
                               })}
                             </div>
                             {errors.selectedCourses && (
-                              <p className="mt-2 text-sm text-red-500">{errors.selectedCourses}</p>
+                              <p className="mt-2 text-sm text-danger">{errors.selectedCourses}</p>
                             )}
                           </div>
                         )}
@@ -793,7 +754,7 @@ export default function Apply() {
                             onClick={goNext}
                             className="flex-1"
                           >
-                            Next: Payment
+                            Next: payment
                             <ArrowRight className="ml-2 h-4 w-4" />
                           </Button>
                         </div>
@@ -803,11 +764,11 @@ export default function Apply() {
                     {/* ── STEP 3 ── */}
                     {step === 3 && (
                       <>
-                        {/* Application Summary */}
+                        {/* Application summary */}
                         <div className="rounded-xl border border-border bg-surface2 p-4 space-y-2 text-sm">
                           <div className="flex items-center gap-2 mb-3">
                             <BookOpen className="h-4 w-4 text-gold" />
-                            <h4 className="font-semibold text-text">Application Summary</h4>
+                            <h4 className="font-semibold text-text">Application summary</h4>
                           </div>
                           <div className="grid grid-cols-[130px_1fr] gap-y-2">
                             <span className="text-muted">Name</span>
@@ -887,22 +848,22 @@ export default function Apply() {
                             type="button"
                             onClick={() => update("priceAcknowledged", !formData.priceAcknowledged)}
                             className={cn(
-                              "w-full rounded-xl border-2 p-4 text-left transition-all",
+                              "w-full rounded-xl border-2 p-4 text-left transition-colors",
                               formData.priceAcknowledged
                                 ? "border-gold bg-gold/5"
                                 : "border-border bg-surface hover:border-gold/40",
-                              errors.priceAcknowledged && !formData.priceAcknowledged && "border-red-500/50"
+                              errors.priceAcknowledged && !formData.priceAcknowledged && "border-danger"
                             )}
                           >
                             <div className="flex items-start gap-3">
                               <div
                                 className={cn(
                                   "mt-0.5 h-5 w-5 flex-shrink-0 rounded border-2 flex items-center justify-center transition-colors",
-                                  formData.priceAcknowledged ? "border-gold bg-gold" : "border-border"
+                                  formData.priceAcknowledged ? "border-primary bg-primary" : "border-border"
                                 )}
                               >
                                 {formData.priceAcknowledged && (
-                                  <svg className="h-3 w-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                                  <svg className="h-3 w-3 text-on-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
                                     <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                                   </svg>
                                 )}
@@ -913,7 +874,7 @@ export default function Apply() {
                             </div>
                           </button>
                           {errors.priceAcknowledged && (
-                            <p className="mt-2 text-sm text-red-500">{errors.priceAcknowledged}</p>
+                            <p className="mt-2 text-sm text-danger">{errors.priceAcknowledged}</p>
                           )}
                         </div>
 
@@ -944,7 +905,7 @@ export default function Apply() {
                               </>
                             ) : (
                               <>
-                                Submit Application
+                                Submit application
                                 <ArrowRight className="ml-2 h-4 w-4" />
                               </>
                             )}
@@ -955,7 +916,7 @@ export default function Apply() {
                   </div>
                 </CardContent>
               </Card>
-            </motion.div>
+            </div>
           </div>
         </Container>
       </section>
@@ -1009,7 +970,7 @@ export default function Apply() {
                     <button
                       type="button"
                       onClick={closeAidModal}
-                      className="mt-2 rounded-lg bg-gold px-6 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+                      className="mt-2 rounded-lg bg-primary px-6 py-2.5 text-sm font-medium text-bg transition-opacity hover:opacity-90"
                     >
                       Continue to Application
                     </button>
@@ -1023,43 +984,43 @@ export default function Apply() {
                     {/* Name */}
                     <div>
                       <label className="mb-1.5 block text-sm font-medium text-text">
-                        Full Name <span className="text-red-500">*</span>
+                        Full Name <span className="text-danger">*</span>
                       </label>
                       <input
                         type="text"
                         value={aidForm.name}
                         onChange={(e) => updateAid("name", e.target.value)}
                         className={cn(
-                          "w-full rounded-xl border border-border bg-surface px-4 py-3 text-text transition-colors",
-                          "focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-bg",
-                          aidErrors.name && "border-red-500/50"
+                          "w-full rounded-lg border border-border bg-bg px-4 py-3 text-text transition-colors",
+                          "focus:border-gold",
+                          aidErrors.name && "border-danger"
                         )}
                       />
-                      {aidErrors.name && <p className="mt-1 text-sm text-red-500">{aidErrors.name}</p>}
+                      {aidErrors.name && <p className="mt-1 text-sm text-danger">{aidErrors.name}</p>}
                     </div>
 
                     {/* Reason */}
                     <div>
                       <label className="mb-1.5 block text-sm font-medium text-text">
-                        Reason for Requiring Financial Aid <span className="text-red-500">*</span>
+                        Reason for Requiring Financial Aid <span className="text-danger">*</span>
                       </label>
                       <textarea
                         rows={3}
                         value={aidForm.reason}
                         onChange={(e) => updateAid("reason", e.target.value)}
                         className={cn(
-                          "w-full resize-none rounded-xl border border-border bg-surface px-4 py-3 text-text transition-colors",
-                          "focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-bg",
-                          aidErrors.reason && "border-red-500/50"
+                          "w-full resize-none rounded-lg border border-border bg-bg px-4 py-3 text-text transition-colors",
+                          "focus:border-gold",
+                          aidErrors.reason && "border-danger"
                         )}
                       />
-                      {aidErrors.reason && <p className="mt-1 text-sm text-red-500">{aidErrors.reason}</p>}
+                      {aidErrors.reason && <p className="mt-1 text-sm text-danger">{aidErrors.reason}</p>}
                     </div>
 
                     {/* Employment Status */}
                     <div>
                       <p className="mb-2 text-sm font-medium text-text">
-                        Current Occupation <span className="text-red-500">*</span>
+                        Current Occupation <span className="text-danger">*</span>
                       </p>
                       <div className="space-y-2">
                         {[
@@ -1072,18 +1033,18 @@ export default function Apply() {
                             type="button"
                             onClick={() => updateAid("employment", opt.value)}
                             className={cn(
-                              "w-full rounded-xl border-2 px-4 py-3 text-left text-sm font-medium transition-all",
+                              "w-full rounded-xl border-2 px-4 py-3 text-left text-sm font-medium transition-colors",
                               aidForm.employment === opt.value
                                 ? "border-gold bg-gold/5 text-text"
                                 : "border-border bg-surface text-muted hover:border-gold/40",
-                              aidErrors.employment && !aidForm.employment && "border-red-500/50"
+                              aidErrors.employment && !aidForm.employment && "border-danger"
                             )}
                           >
                             <div className="flex items-center gap-3">
                               <div
                                 className={cn(
                                   "h-4 w-4 rounded-full border-2 flex-shrink-0 transition-colors",
-                                  aidForm.employment === opt.value ? "border-gold bg-gold" : "border-border"
+                                  aidForm.employment === opt.value ? "border-primary bg-primary" : "border-border"
                                 )}
                               />
                               {opt.label}
@@ -1091,13 +1052,13 @@ export default function Apply() {
                           </button>
                         ))}
                       </div>
-                      {aidErrors.employment && <p className="mt-1 text-sm text-red-500">{aidErrors.employment}</p>}
+                      {aidErrors.employment && <p className="mt-1 text-sm text-danger">{aidErrors.employment}</p>}
                     </div>
 
                     <button
                       type="button"
                       onClick={submitAid}
-                      className="w-full rounded-xl bg-gold py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+                      className="w-full rounded-lg bg-primary py-3 text-sm font-medium text-bg transition-opacity hover:opacity-90"
                     >
                       Submit
                     </button>

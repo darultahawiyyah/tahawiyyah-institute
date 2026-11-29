@@ -9,11 +9,11 @@ export const metadata: Metadata = {
     default: "Tahawiyyah Institute - Islamic Studies Program",
   },
   description:
-    "Comprehensive 2-year Islamic studies program covering Fiqh, Aqidah, Hadith, Tafsir, Tajwid, and Arabic. Fully online program.",
+    "Comprehensive 2-year Islamic studies program covering Fiqh, Aqidah, Hadith, Tafsir, Tajwid, and Arabic. Online and in-person classes.",
   openGraph: {
     title: "Tahawiyyah Institute - Islamic Studies Program",
     description:
-      "Comprehensive 2-year Islamic studies program covering Fiqh, Aqidah, Hadith, Tafsir, Tajwid, and Arabic. Fully online.",
+      "Comprehensive 2-year Islamic studies program covering Fiqh, Aqidah, Hadith, Tafsir, Tajwid, and Arabic. Online and in-person classes.",
     type: "website",
   },
 };
